@@ -21,18 +21,23 @@
       "types": "./dist/sso/index.d.ts",
       "import": "./dist/sso/index.esm.js",
       "require": "./dist/sso/index.js"
-    }
+    },
+    "./styles/base.css": "./styles/base.css",
+    "./styles/iblai.css": "./styles/iblai.css",
+    "./styles/*": "./styles/*"
   },
   "files": [
     "dist",
+    "styles",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "rollup -c",
+    "build": "rollup -c && npm run copy-styles",
+    "copy-styles": "node -e \"const fs=require('fs');const path=require('path');if(!fs.existsSync('styles'))fs.mkdirSync('styles');fs.readdirSync('src/styles').forEach(f=>fs.copyFileSync(path.join('src/styles',f),path.join('styles',f)));\"",
     "watch": "rollup -c -w",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "node -e \"const fs=require('fs');['dist','styles'].forEach(d=>{if(fs.existsSync(d))fs.rmSync(d,{recursive:true});});\""
   },
   "keywords": [
     "iblai",

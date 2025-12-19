@@ -40,3 +40,6 @@ lerna-debug.log*
 # Changesets
 .changeset/*.md
 !.changeset/README.md
+
+# Build outputs (styles)
+packages/iblai-js/styles
