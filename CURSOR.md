@@ -419,6 +419,154 @@ pnpm install
 pnpm typecheck
 ```
 
+## Model Context Protocol (MCP) Integration
+
+### Setting Up MCP for AI-Assisted Development
+
+The ibl.ai SDK supports Model Context Protocol (MCP) for enhanced AI-assisted development. MCP enables AI assistants to access project context, documentation, and code structure.
+
+#### Quick Setup for Cursor IDE
+
+Cursor automatically indexes your project, but you can enhance it with MCP:
+
+1. **Open Your Project in Cursor**
+   ```bash
+   cursor .
+   ```
+
+2. **Enable MCP** (if not already enabled)
+   - Open Settings (`Ctrl/Cmd + ,`)
+   - Search for "Model Context Protocol"
+   - Enable MCP support
+
+3. **Configure MCP Servers** (Optional - for advanced features)
+   
+   Create `.cursor/mcp.json` in project root:
+   ```json
+   {
+     "mcpServers": {
+       "iblai-js-docs": {
+         "command": "npx",
+         "args": [
+           "-y",
+           "@modelcontextprotocol/server-filesystem",
+           "${workspaceFolder}/docs"
+         ]
+       },
+       "iblai-js-packages": {
+         "command": "npx",
+         "args": [
+           "-y",
+           "@modelcontextprotocol/server-filesystem",
+           "${workspaceFolder}/packages"
+         ]
+       }
+     }
+   }
+   ```
+
+#### Setup for Claude Desktop
+
+1. **Install Claude Desktop** from [claude.ai/download](https://claude.ai/download)
+
+2. **Configure MCP**
+   
+   Open configuration file:
+   - **macOS/Linux:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+   - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+   
+   Add configuration (adjust path to your project location):
+   ```json
+   {
+     "mcpServers": {
+       "iblai-js": {
+         "command": "npx",
+         "args": [
+           "-y",
+           "@modelcontextprotocol/server-filesystem",
+           "C:\\Users\\YourUsername\\path\\to\\iblai-js"
+         ]
+       }
+     }
+   }
+   ```
+   
+   > **Note:** On macOS/Linux, use forward slashes: `/Users/yourname/projects/iblai-js`
+
+3. **Restart Claude Desktop**
+
+#### Setup for VS Code
+
+1. **Open Command Palette** (`Ctrl + Shift + P`)
+
+2. **Run:** `MCP: Open User Configuration`
+
+3. **Add Configuration:**
+   ```json
+   {
+     "servers": {
+       "iblai-js": {
+         "command": "npx",
+         "args": [
+           "-y",
+           "@modelcontextprotocol/server-filesystem",
+           "${workspaceFolder}"
+         ]
+       }
+     }
+   }
+   ```
+
+4. **Reload Window** (`Ctrl + Shift + P` → `Developer: Reload Window`)
+
+### Effective AI Prompts for iblai-js Development
+
+Once MCP is configured, use these prompts:
+
+**Understanding the Architecture:**
+```
+Analyze the provider structure in packages/iblai-js/src/web-utils/. 
+Explain how AuthProvider, TenantProvider, and MentorProvider work together.
+```
+
+**Finding Components:**
+```
+List all Storybook story files and summarize the documented components.
+```
+
+**Working on Issues:**
+```
+Read Issue #7 from GitHub. Based on the quickstart docs, 
+what's the correct way to initialize the data layer?
+```
+
+**Adding Features:**
+```
+Show me the pattern for creating custom hooks in src/web-utils/. 
+I need to create a new hook similar to useChatV2.
+```
+
+**Code Review:**
+```
+Review the changes in src/data-layer/index.ts and suggest improvements 
+following the project's conventions.
+```
+
+### MCP Best Practices
+
+1. **Start Simple** - Use basic filesystem access first
+2. **Incremental Enhancement** - Add Git and GitHub servers as needed
+3. **Security** - Never commit API tokens; use environment variables
+4. **Performance** - Limit MCP scope to relevant folders
+5. **Team Sharing** - Document MCP setup in project README
+
+### Full MCP Setup Guide
+
+For detailed MCP integration instructions, see:
+📖 **[MCP Integration Guide](./docs/mcp-integration/README.md)**
+
+---
+
 ## AI Assistant Guidelines
 
 When helping with this project:
@@ -431,9 +579,13 @@ When helping with this project:
 6. **Update exports** - Don't forget to update index.ts files
 7. **Consider performance** - Use useMemo, useCallback where appropriate
 8. **Maintain backwards compatibility** - Avoid breaking changes when possible
+9. **Leverage MCP Context** - Use MCP to understand existing patterns before suggesting changes
+10. **Reference Documentation** - Check quickstart and API docs before answering questions
 
 ## Resources
 
+- [Model Context Protocol Documentation](https://modelcontextprotocol.io/docs)
+- [MCP Integration Guide](./docs/mcp-integration/README.md)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/)
 - [React Documentation](https://react.dev)
 - [RTK Query](https://redux-toolkit.js.org/rtk-query/overview)

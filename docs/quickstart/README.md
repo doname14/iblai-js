@@ -14,6 +14,7 @@ Welcome to the ibl.ai JavaScript SDK! This guide will help you build React or Ne
 8. [Available Components & Hooks](#available-components--hooks)
 9. [Styling Guide](#styling-guide)
 10. [Contributing to the SDK](#contributing-to-the-sdk)
+11. [Exploring with Storybook](#exploring-with-storybook)
 
 ---
 
@@ -1529,6 +1530,8 @@ pnpm link --global @iblai/iblai-js
 
 ### Project Structure
 
+![Project Structure](./images/project-structure.png)
+
 ```
 iblai-sdk/
 ├── packages/
@@ -1800,6 +1803,43 @@ Use the `useMentorSettings` hook or `useGetMentorPublicSettingsQuery`.
 ### Q: How do I handle file uploads in chat?
 
 Use the file upload mutation and add files to Redux state before sending messages.
+
+---
+
+## Exploring with Storybook
+
+The SDK includes a comprehensive Storybook with interactive examples and documentation for all components.
+
+### Running Storybook
+
+```bash
+# In the iblai-sdk directory
+pnpm storybook
+```
+
+This opens Storybook at `http://localhost:6006`.
+
+### What's in Storybook
+
+![Storybook Sidebar](./images/storybook-sidebar.png)
+
+The sidebar organizes components into categories:
+
+| Category | Contents |
+|----------|----------|
+| **Examples** | Real-world usage patterns and complete app examples |
+| **Getting Started** | Introduction and setup guides |
+| **Data Layer** | RTK Query patterns and API hooks |
+| **Web Containers** | Auth buttons, chat components, UI elements |
+| **Web Utils** | Auth utilities, chat hooks, providers |
+
+### Real-World Examples
+
+The "Real World Usage" story shows complete implementation patterns:
+
+![Storybook Real World Examples](./images/storybook-example.png)
+
+Use these examples as starting points for your implementation.
 
 ---
 

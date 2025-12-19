@@ -96,9 +96,19 @@ iblai-sdk/
 ## Documentation
 
 - **[Quick Start Guide](./docs/quickstart/README.md)** - Complete quick start guide for building applications
+- **[Deployment Guides](./docs/deployment/README.md)** - Deploy your app (Custom Org vs Main Tenant, Vercel)
+- **[MCP Integration](./docs/mcp-integration/README.md)** - Connect AI assistants (Claude, Cursor, VS Code) to your project
 - **[API Reference](./API.md)** - Complete API documentation
 - **[Storybook](http://localhost:6006)** - Interactive component documentation (run `pnpm storybook`)
 - **[Contributing Guide](./CONTRIBUTING.md)** - How to contribute
+- **[Cursor AI Setup](./CURSOR.md)** - Guidelines for AI-assisted development
+
+## AI-Assisted Development
+
+This project supports [Model Context Protocol (MCP)](https://modelcontextprotocol.io) for enhanced AI-assisted development with tools like Claude Desktop, Cursor IDE, and VS Code Copilot.
+
+**Get Started:**
+📖 [MCP Integration Guide](./docs/mcp-integration/README.md) - Connect your AI assistant to this project in 5 minutes
 
 ## Contributing
 
